@@ -255,7 +255,7 @@
   dateInput.addEventListener('change',validateDate);
   document.getElementById('year').textContent=new Date().getFullYear();
   // Set this after deploying the Apps Script included in this package.
-  const BOOKING_WEB_APP_URL='PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+  const BOOKING_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzgMZd1Ms3Ol2xeuyM7xNcHML9ZmzhmSJTFxLc7APHUZCCe1dXf-NAMti255g_n722LXw/exec';
   document.querySelectorAll('.zoomable,.jewel-card img').forEach(img=>img.addEventListener('click',()=>{
     const overlay=document.getElementById('imageLightbox');overlay.querySelector('img').src=img.src;overlay.style.display='flex';
   }));
