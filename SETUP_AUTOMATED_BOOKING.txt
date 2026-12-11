@@ -1,0 +1,40 @@
+PIERCED BY AJ — AUTOMATED BOOKING SETUP
+
+WHAT THIS PACKAGE DOES
+- Website booking form submits customer details to Google Apps Script.
+- Google Apps Script records each request in a Google Sheet tab named Bookings.
+- A one-hour PENDING event is created on the Google account's default Google Calendar.
+- AJ receives an email notification for each successful request.
+- If the customer enters an email address, they receive a booking-request acknowledgement.
+- Booking requests must be at least 7 days ahead. Requested time slots are checked against non-cancelled rows in the Bookings sheet to prevent duplicate requests.
+- The customer must still send payment proof and booking confirmation screenshots to https://m.me/PiercedbyAJ.
+
+ONE-TIME SETUP (MUST BE DONE BY THE OWNER)
+1. Sign in to the Google account that should own the booking Sheet, Calendar events, and email notifications.
+2. Create a new Google Sheet named PIERCED BY AJ — BOOKINGS.
+3. In that Sheet, open Extensions > Apps Script.
+4. Open the Code.gs file included in this package. Copy all its contents into the Apps Script editor, replacing the starter code.
+5. In the first few lines, replace PUT_YOUR_GMAIL_HERE with the Gmail address that should receive booking notifications.
+6. Save the Apps Script project.
+7. Click Deploy > New deployment. Select Web app.
+8. Set Execute as: Me. Set Who has access: Anyone. Click Deploy.
+9. Authorize the requested Google permissions for Sheets, Calendar, and sending email. Google may show an authorization warning for a self-created script; review the account and permissions before approving.
+10. Copy the Web app URL ending in /exec.
+11. Open index.html in this website folder. Find PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE and replace the full placeholder text with the copied /exec URL, keeping the URL inside the quotation marks.
+12. Save index.html. Upload/replace the website files in the EXISTING GitHub repository and commit the changes. This keeps the existing GitHub Pages website address.
+13. Test with a booking at least 7 days in the future using your own details. Check the Bookings sheet, default Google Calendar, and owner Gmail.
+
+HOW TO MANAGE REQUESTS
+- Every new booking appears in the Bookings sheet with status PENDING.
+- The Calendar event title starts with PENDING.
+- After checking availability and receiving/verifying the 50% DP, change the sheet Status to CONFIRMED. You may also rename the Calendar event to CONFIRMED.
+- If a request is declined or the customer cancels, change its Status to CANCELLED. CANCELLED rows no longer block that date/time for a new request.
+- Pending requests block the same date/time to prevent duplicate requests. Clear stale requests by changing their status to CANCELLED.
+
+IMPORTANT LIMITATIONS / SAFETY
+- The Apps Script must be deployed and its URL added to index.html before the live website can save bookings. Until then, the form deliberately does not pretend to accept bookings.
+- This setup creates PENDING Calendar events. It does not automatically confirm appointments or verify bank/e-wallet payments.
+- Customers cannot upload screenshots directly to this website. They must send the booking confirmation and payment receipt screenshots through the Facebook Page Messenger: https://m.me/PiercedbyAJ.
+- The browser uses a no-cors submission to communicate with Apps Script. If a server-side validation or slot conflict occurs, the owner should check the Sheet and Gmail; the customer-facing browser cannot display the server's detailed response. Do not treat the website success message as proof of payment or final appointment confirmation.
+- The Apps Script web app is publicly callable so website visitors can submit. Do not put passwords, bank details, or private information in the script or sheet. Monitor the Sheet for spam.
+- If you edit the Apps Script after deployment, update the deployment to a new version (Deploy > Manage deployments > Edit > New version).
