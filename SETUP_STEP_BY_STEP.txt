@@ -1,0 +1,66 @@
+PIERCED BY AJ — WEBSITE + GOOGLE SHEETS + EMAIL SETUP
+
+IMPORTANT
+- The site files are prepared, but the booking connection will NOT work until you deploy the Google Apps Script and paste its /exec URL into index.html.
+- This package does not use Messenger or Google Calendar.
+- Booking requests are saved in a Google Sheet and email notifications are sent to AJ and the customer.
+- All bookings remain PENDING until AJ manually checks the schedule, confirms the final amount, and verifies the 50% down payment.
+- The website cannot verify payments or automatically confirm bookings.
+
+PART A — CREATE THE GOOGLE SHEET
+1. Sign in to the Gmail account that should receive booking notifications.
+2. Open https://sheets.google.com and create a Blank spreadsheet.
+3. Name it: PIERCED BY AJ — BOOKINGS.
+4. Keep this spreadsheet tab open.
+
+PART B — ADD THE BOOKING SCRIPT
+5. In the spreadsheet, click Extensions > Apps Script.
+6. In the Apps Script editor, open Code.gs and delete the starter code.
+7. Open the Code.gs file included in this website package using Notepad or another text editor. Copy ALL its contents and paste them into Apps Script.
+8. At the top, replace PUT_YOUR_GMAIL_HERE with AJ's email address, keeping the single quotes. Example: const OWNER_EMAIL = 'yourname@gmail.com';
+9. Click Save (disk icon) and give the project a name, e.g. PIERCED BY AJ Booking System.
+
+PART C — DEPLOY THE WEB APP
+10. Click Deploy > New deployment.
+11. Click the gear icon beside Select type and choose Web app.
+12. Set Execute as: Me.
+13. Set Who has access: Anyone.
+14. Click Deploy. If Google asks for authorization, review the requested permissions and authorize using the Google account that owns the Sheet.
+15. Copy the Web app URL. It must end in /exec. Keep it private enough to avoid sharing it publicly except as embedded in your website.
+
+PART D — CONNECT THE WEBSITE
+16. Open the index.html file inside the website folder in Notepad.
+17. Press Ctrl+F and search for: PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE
+18. Replace ONLY that placeholder text with the full Web app URL copied in Step 15. Keep the URL inside the quotation marks.
+19. Save index.html.
+
+PART E — PUBLISH TO THE EXISTING GITHUB PAGES SITE
+20. Open the SAME GitHub repository currently used by the PIERCED BY AJ website. Do not create a new repository if you want to keep the existing website address.
+21. Open the repository's Code tab.
+22. Upload the CONTENTS of the pierced_by_aj_website_final folder: index.html, Code.gs, SETUP_STEP_BY_STEP.txt, README.txt, and the complete assets folder. (Code.gs and the text guides are for setup/reference; index.html and assets are what the website displays.)
+23. If GitHub asks whether to replace existing files, choose to replace/commit the updated versions. Make sure index.html is at the repository ROOT, not buried inside another folder.
+24. Click Commit changes.
+25. In the repository, open Settings > Pages. Under Build and deployment, set Source to Deploy from a branch, Branch to main (or the branch already used by your site), and folder to /(root). Save if you changed anything.
+26. Wait a few minutes, then open your EXISTING GitHub Pages URL. The address stays the same when you update the same repository.
+
+PART F — TEST BEFORE SHARING THE SITE
+27. Open the website and submit a test booking using an email address you can check. Select one regular piercing and a future date. Do NOT choose Titanium for this test unless the date is at least 7 days away.
+28. Check the Google Sheet: a new row should appear in the Bookings tab with Status PENDING.
+29. Check AJ's Gmail for the new booking notification and the test customer's email for the acknowledgment.
+30. Do not announce that online booking is live until the Sheet and both emails have been tested successfully.
+
+BOOKING RULES BUILT INTO THE WEBSITE
+- Schedule: Monday to Sunday, hourly starts from 10:00 AM to 7:00 PM (appointments run until 8:00 PM).
+- Titanium Jewelry only: at least 7 days' advance booking; starts at ₱750 per piece; item number(s) and quantity required.
+- Without Titanium Jewelry: no 7-day minimum; date must be today or a future date and remains subject to AJ's availability.
+- NeilMed Piercing Aftercare 177 mL: ₱1,350.
+- 50% down payment is calculated from the estimated total; AJ confirms final total and payment instructions by email before payment.
+- No customer-supplied jewelry.
+- Customer emails booking confirmation and payment receipt screenshots by replying to AJ's email after AJ confirms.
+- No-show without advance rescheduling forfeits the down payment. Rescheduling must be requested ahead of time.
+
+TROUBLESHOOTING
+- If the page shows a file-not-found error, check that index.html is in the repository root and Pages is publishing the correct branch/root folder.
+- If the booking form says it is not connected, repeat Part D and verify that the /exec URL replaced the placeholder in index.html.
+- If Apps Script code is changed after deployment, open Deploy > Manage deployments > Edit, select New version, and deploy again. If the /exec URL changes, update index.html with the new URL and commit it to GitHub.
+- Apps Script uses a no-cors browser submission. The browser cannot display detailed server-side errors; always verify each test booking in the Sheet and Gmail.
